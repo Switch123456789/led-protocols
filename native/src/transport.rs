@@ -641,7 +641,7 @@ mod linux_errors {
                 libc::recvmsg(
                     socket.as_raw_fd(),
                     &mut message,
-                    (libc::MSG_ERRQUEUE | libc::MSG_DONTWAIT) as u32,
+                    libc::MSG_ERRQUEUE | libc::MSG_DONTWAIT,
                 )
             };
             if result >= 0 {
