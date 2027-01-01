@@ -641,7 +641,7 @@ mod linux_errors {
                 libc::recvmsg(
                     socket.as_raw_fd(),
                     &mut message,
-                    libc::MSG_ERRQUEUE | libc::MSG_DONTWAIT,
+                    libc::MSG_ERRQUEUE | libc::MSG_DONTWAIT as u32,
                 )
             };
             if result >= 0 {
@@ -961,7 +961,7 @@ impl SocketTransport {
                 route.socket().as_raw_fd(),
                 headers.as_mut_ptr(),
                 sends as _,
-                libc::MSG_DONTWAIT,
+                libc::MSG_DONTWAIT as u32,
             )
         };
         let error = if result < 0 {
